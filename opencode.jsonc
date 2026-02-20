@@ -1,0 +1,128 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // ─── Model Configuration ────────────────────────────────────────────
+  "model": "anthropic/claude-sonnet-4-5",
+  "small_model": "anthropic/claude-haiku-4-5",
+
+  // ─── Default Agent ──────────────────────────────────────────────────
+  "default_agent": "build",
+
+  // ─── Global Tool Access ─────────────────────────────────────────────
+  "tools": {
+    "read": true,
+    "write": true,
+    "edit": true,
+    "bash": true,
+    "glob": true,
+    "grep": true,
+    "webfetch": true,
+    "todowrite": true,
+    "todoread": true,
+    "skill": true,
+    "question": true
+  },
+
+  // ─── Global Permissions ─────────────────────────────────────────────
+  "permission": {
+    "*": "ask",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "todowrite": "allow",
+    "todoread": "allow",
+    "question": "allow",
+    "skill": "allow",
+    "webfetch": "allow",
+    "edit": "ask",
+    "write": "ask",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "git branch*": "allow",
+      "grep *": "allow",
+      "rg *": "allow",
+      "find * -type f*": "allow",
+      "wc *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "ls *": "allow",
+      "cat *": "allow",
+      "npm test*": "allow",
+      "npm run test*": "allow",
+      "pytest*": "allow",
+      "python -m pytest*": "allow",
+      "uv run pytest*": "allow",
+      "npm run build*": "allow",
+      "npm run lint*": "allow",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "rm -rf*": "deny"
+    }
+  },
+
+  // ─── MCP Servers (SuperClaude equivalents) ──────────────────────────
+  // Uncomment and configure the MCP servers you want to use.
+  // SuperClaude used: Sequential, Context7, Magic, Playwright, MorphLLM, Serena
+  "mcp": {
+    // Context7 - Library documentation lookup (equivalent to SuperClaude's Context7)
+    // "context7": {
+    //   "type": "local",
+    //   "command": "npx",
+    //   "args": ["-y", "@upstash/context7-mcp"]
+    // },
+
+    // Playwright - Browser automation for testing (equivalent to SuperClaude's Playwright)
+    // "playwright": {
+    //   "type": "local",
+    //   "command": "npx",
+    //   "args": ["-y", "@anthropic/playwright-mcp"]
+    // },
+
+    // Perplexity - Web search and research
+    // "perplexity": {
+    //   "type": "local",
+    //   "command": "npx",
+    //   "args": ["-y", "perplexity-mcp"],
+    //   "env": {
+    //     "PERPLEXITY_API_KEY": "{env:PERPLEXITY_API_KEY}"
+    //   }
+    // },
+
+    // Filesystem - Extended file access
+    // "filesystem": {
+    //   "type": "local",
+    //   "command": "npx",
+    //   "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    // }
+  },
+
+  // ─── Custom Instructions ────────────────────────────────────────────
+  "instructions": [
+    "AGENTS.md",
+    "CONTRIBUTING.md"
+  ],
+
+  // ─── Compaction ─────────────────────────────────────────────────────
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 10000
+  },
+
+  // ─── File Watcher ───────────────────────────────────────────────────
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**",
+      "__pycache__/**",
+      "*.pyc",
+      ".venv/**",
+      "coverage/**"
+    ]
+  }
+}
